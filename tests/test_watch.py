@@ -284,3 +284,15 @@ def test_failed_upload_is_reported_honestly_and_work_dir_removed(monkeypatch, ca
     assert 'URL sent to Google' not in out and 'upload to Google failed' in out
     assert out_dir.is_dir() and list(out_dir.iterdir()) == [], 'the run-owned work dir must be removed'
     assert static_clip.is_file(), 'the user source file is never deleted'
+
+
+def test_gemini_never_uploads_a_non_media_file(monkeypatch, tmp_path, capsys):
+    import gemini
+    secret = tmp_path / 'id_rsa'
+    secret.write_text('-----BEGIN OPENSSH PRIVATE KEY-----\n')
+    monkeypatch.setenv('GEMINI_API_KEY', 'unit-key')
+    for name in ('upload_file', 'ask'):
+        monkeypatch.setattr(gemini, name, lambda *a, **kw: pytest.fail('a non-media file must never reach Google'))
+    monkeypatch.setattr(sys, 'argv', ['watch', str(secret)])
+    assert watch.main() == 1
+    assert 'not a supported media file' in capsys.readouterr().out

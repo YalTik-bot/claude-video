@@ -191,7 +191,7 @@ See the official guides for [Claude Code on the web](https://code.claude.com/doc
 | Setting | Default and behavior |
 |---|---|
 | `WATCH_ENGINE` / `--engine` | `auto`: Gemini when a `GEMINI_API_KEY` resolves, otherwise `local`. `gemini` without a key is an error before any network call. `local` never contacts Google. |
-| `GEMINI_API_KEY` | Looked up in the environment, then `~/.config/watch/.env`, then a cwd `.env`. Sent only as a request header; never logged. |
+| `GEMINI_API_KEY` | Looked up in the environment, then `~/.config/watch/.env`. A cwd `.env` is read only if you set `WATCH_ALLOW_PROJECT_ENV=true` (see below). Sent only as a request header; never logged. |
 | `WATCH_GEMINI_MODEL` | `gemini-3.7-flash`. Free-form, so newer model IDs work without an update. |
 | `WATCH_GEMINI_TIMEOUT` | `600` seconds for the question itself; upload and processing waits are bounded separately. |
 
@@ -210,7 +210,7 @@ The first-run wizard asks for your detail preference and fallback backend. Start
 
 Existing 0.2.0 users retain `auto`: Groq key first, then OpenAI. No automatic migration to local inference. Explicit `--whisper groq|openai|whisperx` overrides this run's fallback, while `--no-whisper` disables all fallbacks and still permits native captions. Those two flags conflict.
 
-Settings live in `~/.config/watch/.env`. Enter keys privately there or in the process environment; do not commit them or paste them into public issues. Cloud-key lookup is provider preference first, then environment → user file → cwd `.env` for each provider. Explicit providers never borrow another provider's key. Config files support UTF-8, UTF-8 BOM, and BOM-marked UTF-16; quotes, comments, and literal Windows paths work without shell expansion. Last assignment wins.
+Settings live in `~/.config/watch/.env`. Enter keys privately there or in the process environment; do not commit them or paste them into public issues. Cloud-key lookup is provider preference first, then environment → user file → cwd `.env` for each provider. The cwd `.env` is untrusted (a cloned repository can ship one, and its key would receive your video or audio), so it is ignored unless you opt in with `WATCH_ALLOW_PROJECT_ENV=true` in your environment or `~/.config/watch/.env`; a `.env` can never enable itself. An ignored key is reported by name on stderr, never by value. Local files must be real audio or video (checked by extension and, when `ffprobe` is present, by content); anything else is refused before it is read or uploaded. Explicit providers never borrow another provider's key. Config files support UTF-8, UTF-8 BOM, and BOM-marked UTF-16; quotes, comments, and literal Windows paths work without shell expansion. Last assignment wins.
 
 ### Managed WhisperX
 

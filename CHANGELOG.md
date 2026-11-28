@@ -2,6 +2,12 @@
 
 All notable changes to `/watch` are documented here.
 
+## [Unreleased]
+
+### Security
+- A `.env` in the current directory is no longer read for API keys unless you opt in with `WATCH_ALLOW_PROJECT_ENV=true` (environment or `~/.config/watch/.env`; a project `.env` cannot enable itself). A cloned repository could otherwise ship its own `GEMINI_API_KEY` and receive your uploaded video. Ignored keys are reported by variable name on stderr, never by value. **Breaking for anyone relying on a project `.env`:** move the key to `~/.config/watch/.env` or set the opt-in.
+- Local sources must be real audio or video files. Anything else (for example `~/.ssh/id_rsa`, or a text file renamed `.mp4`) is refused before it is read or uploaded to the Gemini Files API. The check is by extension and, when `ffprobe` is installed, by content.
+
 ## [0.3.2] — 2026-09-25
 
 ### Changed

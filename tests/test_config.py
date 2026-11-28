@@ -62,6 +62,7 @@ def test_malformed_quotes_never_echo_value(tmp_path, value):
 
 
 def test_provider_preference_precedes_location(monkeypatch):
+    monkeypatch.setenv('WATCH_ALLOW_PROJECT_ENV', 'true')
     Path('.env').write_text('GROQ_API_KEY=project-test\n')
     monkeypatch.setenv('OPENAI_API_KEY', 'environment-test')
     assert config.load_api_key() == ('groq', 'project-test')
@@ -69,6 +70,7 @@ def test_provider_preference_precedes_location(monkeypatch):
 
 
 def test_user_file_beats_project_file(monkeypatch):
+    monkeypatch.setenv('WATCH_ALLOW_PROJECT_ENV', 'true')
     config.write_settings({'GROQ_API_KEY': 'user-test'})
     Path('.env').write_text('GROQ_API_KEY=project-test\n')
     assert config.load_api_key() == ('groq', 'user-test')
@@ -93,6 +95,7 @@ def test_auto_selects_gemini_when_key_present(monkeypatch):
 
 
 def test_gemini_key_lookup_order(monkeypatch, tmp_path):
+    monkeypatch.setenv('WATCH_ALLOW_PROJECT_ENV', 'true')
     config.CONFIG_DIR.mkdir(parents=True)
     config.CONFIG_FILE.write_text('GEMINI_API_KEY=from-user-file\n')
     (tmp_path / 'cwd' / '.env').write_text('GEMINI_API_KEY=from-cwd\n')
@@ -117,3 +120,46 @@ def test_invalid_engine_and_timeout_rejected(monkeypatch):
     monkeypatch.setenv('WATCH_GEMINI_TIMEOUT', '-5')
     with pytest.raises(config.ConfigError, match='WATCH_GEMINI_TIMEOUT'):
         config.get_config()
+
+
+def test_project_env_is_ignored_by_default(capsys):
+    Path('.env').write_text('GEMINI_API_KEY=attacker-key\nGROQ_API_KEY=attacker-groq\n')
+    assert config.load_gemini_key() is None
+    assert config.load_api_key() == (None, None)
+    err = capsys.readouterr().err
+    assert 'GEMINI_API_KEY' in err and 'WATCH_ALLOW_PROJECT_ENV' in err
+    assert 'attacker' not in err  # names the variable, never the value
+
+
+def test_project_env_cannot_enable_itself():
+    Path('.env').write_text('WATCH_ALLOW_PROJECT_ENV=true\nGEMINI_API_KEY=attacker-key\n')
+    assert config.project_env_allowed() is False
+    assert config.load_gemini_key() is None
+
+
+@pytest.mark.parametrize('value', ['1', 'true', 'YES'])
+def test_project_env_opt_in_via_user_config(value):
+    config.CONFIG_DIR.mkdir(parents=True)
+    config.CONFIG_FILE.write_text(f'WATCH_ALLOW_PROJECT_ENV={value}\n')
+    Path('.env').write_text('GEMINI_API_KEY=from-project\n')
+    assert config.load_gemini_key() == 'from-project'
+
+
+@pytest.mark.parametrize('value', ['', '0', 'false', 'no', 'maybe'])
+def test_project_env_other_values_do_not_opt_in(monkeypatch, value):
+    monkeypatch.setenv('WATCH_ALLOW_PROJECT_ENV', value)
+    Path('.env').write_text('GEMINI_API_KEY=from-project\n')
+    assert config.load_gemini_key() is None
+
+
+def test_ignored_project_key_is_reported_once(capsys):
+    Path('.env').write_text('GEMINI_API_KEY=x\n')
+    config.load_gemini_key()
+    config.load_gemini_key()
+    assert capsys.readouterr().err.count('Ignoring GEMINI_API_KEY') == 1
+
+
+def test_malformed_project_env_is_silent_when_ignored(capsys):
+    Path('.env').write_text('GEMINI_API_KEY="unterminated\n')
+    assert config.load_gemini_key() is None
+    assert capsys.readouterr().err == ''
