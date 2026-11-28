@@ -205,3 +205,22 @@ def test_without_ffprobe_the_extension_check_still_applies(tmp_path, monkeypatch
 def test_missing_file_message_is_unchanged(tmp_path):
     with pytest.raises(SystemExit, match='File not found'):
         download.resolve_local(str(tmp_path / 'nope.mp4'))
+
+
+# --- caption keys come from the remote site and become filenames ---------------------------
+
+@pytest.mark.parametrize('key', ['../../escape', 'a/b', 'a\\b', '..', 'en/../../x', 'x\0y', ''])
+def test_path_like_caption_keys_are_never_selected(key):
+    info = {'subtitles': _tracks(key), 'automatic_captions': _tracks(key)}
+    assert download.select_caption(info) is None
+    assert download.select_caption(info, 'en') is None
+
+
+def test_safe_tracks_still_win_over_unsafe_ones():
+    info = {'subtitles': _tracks('../../escape', 'en'), 'automatic_captions': _tracks('a/b')}
+    assert download.select_caption(info)['key'] == 'en'
+
+
+@pytest.mark.parametrize('key', ['en', 'pt-BR', 'zh-Hans', 'es-419', 'en-orig', 'fil'])
+def test_real_language_codes_are_unaffected(key):
+    assert download.select_caption({'subtitles': _tracks(key)})['key'] == key

@@ -112,10 +112,15 @@ def _summary(raw: dict, url: str) -> dict:
             'duration': raw.get('duration'), 'url': raw.get('webpage_url') or url}
 
 
+def _safe_key(key) -> bool:
+    """Track keys come from the remote site and become part of a filename: refuse path-like ones."""
+    return isinstance(key, str) and bool(key) and '..' not in key and not any(c in key for c in '/\\\0')
+
+
 def select_caption(info: dict, language: str = 'auto') -> dict | None:
     """Select at most one track and keep provenance separate from yt-dlp's clean JSON."""
-    manual = {k: v for k, v in (info.get('subtitles') or {}).items() if v and k != 'live_chat'}
-    automatic = {k: v for k, v in (info.get('automatic_captions') or {}).items() if v and k != 'live_chat'}
+    manual = {k: v for k, v in (info.get('subtitles') or {}).items() if v and k != 'live_chat' and _safe_key(k)}
+    automatic = {k: v for k, v in (info.get('automatic_captions') or {}).items() if v and k != 'live_chat' and _safe_key(k)}
     youtube = str(info.get('extractor_key') or info.get('extractor') or '').lower().startswith('youtube')
     originals = sorted(k for k in automatic if youtube and k.endswith('-orig'))
     original = originals[0][:-5] if len(originals) == 1 else None
