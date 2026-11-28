@@ -50,7 +50,10 @@ def test_project_marker_cannot_complete_setup(monkeypatch):
     Path('.env').write_text('SETUP_COMPLETE=true\nGROQ_API_KEY=test-project\n')
     monkeypatch.setenv('SETUP_COMPLETE', 'true')
     assert setup.is_first_run()
+    assert setup._have_api_key() == (False, None)  # an untrusted project .env supplies no key by default
+    monkeypatch.setenv('WATCH_ALLOW_PROJECT_ENV', 'true')
     assert setup._have_api_key() == (True, 'groq')
+    assert setup.is_first_run()  # ...and even when trusted it can never mark setup complete
 
 
 def test_marker_replacement_preserves_comments_and_key():

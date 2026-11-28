@@ -155,3 +155,53 @@ def test_actual_ytdlp_exact_track_with_inherited_all(monkeypatch, tmp_path, stat
 def test_explicit_regional_language_is_not_silently_replaced():
     assert download.select_caption({'subtitles': _tracks('en-US')}, 'en-GB') is None
     assert download.select_caption({'subtitles': _tracks('en-US')}, 'en')['key'] == 'en-US'
+
+
+# --- local files: only real media may enter the pipeline (and reach Google) -------------
+
+@pytest.mark.parametrize('name', ['id_rsa', '.env', 'notes.txt', 'config.json', 'archive.zip', 'secrets'])
+def test_non_media_files_are_refused_before_any_read(tmp_path, monkeypatch, name):
+    secret = tmp_path / name
+    secret.write_text('-----BEGIN OPENSSH PRIVATE KEY-----\nsecret\n')
+    monkeypatch.setattr(download, 'run_text', lambda *a, **kw: pytest.fail('must not even probe a non-media extension'))
+    with pytest.raises(SystemExit, match='not a supported media file'):
+        download.resolve_local(str(secret))
+    with pytest.raises(SystemExit, match='not a supported media file'):
+        download.download(str(secret), tmp_path / 'out')
+
+
+def test_text_disguised_as_video_is_refused(tmp_path):
+    import shutil
+    if shutil.which('ffprobe') is None:
+        pytest.skip('ffprobe required')
+    fake = tmp_path / 'looks-like.mp4'
+    fake.write_text('this is a secret, not a video\n')
+    with pytest.raises(SystemExit, match='not a supported media file'):
+        download.resolve_local(str(fake))
+
+
+def test_real_clip_is_accepted(static_clip):
+    result = download.resolve_local(str(static_clip))
+    assert result['video_path'] == str(static_clip.resolve()) and result['downloaded'] is False
+
+
+def test_extension_check_is_case_insensitive(static_clip, tmp_path):
+    upper = tmp_path / 'CLIP.MP4'
+    upper.write_bytes(static_clip.read_bytes())
+    assert download.resolve_local(str(upper))['video_path'] == str(upper.resolve())
+
+
+def test_without_ffprobe_the_extension_check_still_applies(tmp_path, monkeypatch):
+    monkeypatch.setattr(download.shutil, 'which', lambda name: None)
+    ok = tmp_path / 'clip.mp4'
+    ok.write_bytes(b'not probed because ffprobe is absent')
+    assert download.resolve_local(str(ok))['downloaded'] is False
+    plain = tmp_path / 'readme'
+    plain.write_text('x')
+    with pytest.raises(SystemExit, match='not a supported media file'):
+        download.resolve_local(str(plain))
+
+
+def test_missing_file_message_is_unchanged(tmp_path):
+    with pytest.raises(SystemExit, match='File not found'):
+        download.resolve_local(str(tmp_path / 'nope.mp4'))

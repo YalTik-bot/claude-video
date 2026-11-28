@@ -30,6 +30,7 @@ def isolated_user(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(home / ".config"))
     monkeypatch.chdir(cwd)
     import config
+    config._warned_project_keys.clear()
     monkeypatch.setattr(config, "CONFIG_DIR", home / ".config" / "watch")
     monkeypatch.setattr(config, "CONFIG_FILE", config.CONFIG_DIR / ".env")
     if "setup" in sys.modules:

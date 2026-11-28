@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import sys
 import tempfile
 from pathlib import Path
 
@@ -93,31 +94,57 @@ def write_settings(values: dict[str, str], path: Path | None = None) -> None:
         Path(name).unlink(missing_ok=True)
 
 
+def project_env_allowed() -> bool:
+    """A project .env is untrusted input: it may supply keys only if the user opted in.
+
+    The opt-in is read from the process environment or the user's own config file, never
+    from the project .env itself, so a repository cannot enable itself.
+    """
+    flag = os.environ.get('WATCH_ALLOW_PROJECT_ENV')
+    if flag is None:
+        flag = read_env_file(CONFIG_FILE).get('WATCH_ALLOW_PROJECT_ENV', '')
+    return flag.strip().lower() in ('1', 'true', 'yes')
+
+
+def _file_value(name: str) -> str:
+    """User config first, then the project .env only when opted in."""
+    value = read_env_file(CONFIG_FILE).get(name, '').strip()
+    if value:
+        return value
+    project = Path.cwd() / '.env'
+    if project_env_allowed():
+        return read_env_file(project).get(name, '').strip()
+    if name in _warned_project_keys or not project.is_file():
+        return ''
+    try:
+        ignored = bool(read_env_file(project).get(name, '').strip())
+    except ConfigError:
+        ignored = False
+    if ignored:  # Say which variable and file, never the value.
+        _warned_project_keys.add(name)
+        print(f'[watch] Ignoring {name} in {project}: project .env files are not trusted. '
+              f'Move it to {CONFIG_FILE}, or set WATCH_ALLOW_PROJECT_ENV=true there if you trust this directory.',
+              file=sys.stderr)
+    return ''
+
+
+_warned_project_keys: set[str] = set()
+
+
 def load_api_key(preferred: str | None = None) -> tuple[str | None, str | None]:
     candidates = [('groq', 'GROQ_API_KEY'), ('openai', 'OPENAI_API_KEY')]
     for backend, name in candidates:
         if preferred is not None and backend != preferred:
             continue
-        value = os.environ.get(name, '').strip()
-        if not value:
-            for path in (CONFIG_FILE, Path.cwd() / '.env'):
-                value = read_env_file(path).get(name, '').strip()
-                if value:
-                    break
+        value = os.environ.get(name, '').strip() or _file_value(name)
         if value:
             return backend, value
     return None, None
 
 
 def load_gemini_key() -> str | None:
-    """Environment, then the user config, then a project .env; never logged."""
-    value = os.environ.get('GEMINI_API_KEY', '').strip()
-    if not value:
-        for path in (CONFIG_FILE, Path.cwd() / '.env'):
-            value = read_env_file(path).get('GEMINI_API_KEY', '').strip()
-            if value:
-                break
-    return value or None
+    """Environment, then the user config, then (opt-in only) a project .env; never logged."""
+    return os.environ.get('GEMINI_API_KEY', '').strip() or _file_value('GEMINI_API_KEY') or None
 
 
 def resolve_engine(choice: str, has_key: bool) -> str:

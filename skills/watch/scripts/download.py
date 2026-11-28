@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -12,6 +13,8 @@ from urllib.parse import urlparse
 from runtime import configure_stdio, diagnostic, run_text
 
 VIDEO_EXTS = {'.mp4', '.mkv', '.webm', '.mov', '.m4v', '.avi', '.flv', '.wmv'}
+MEDIA_EXTS = VIDEO_EXTS | {'.mpg', '.mpeg', '.ts', '.m2ts', '.3gp', '.ogv',
+                           '.mp3', '.m4a', '.wav', '.aac', '.flac', '.ogg', '.opus'}
 
 
 def is_url(source: str) -> bool:
@@ -19,10 +22,26 @@ def is_url(source: str) -> bool:
     return not source.startswith('-') and parsed.scheme in ('http', 'https') and bool(parsed.netloc)
 
 
+def _require_media(p: Path) -> None:
+    """Only real audio/video files may enter the pipeline, which can upload them to a third party."""
+    refusal = (f'{p.name} is not a supported media file, so it was not read or uploaded. '
+               '/watch only accepts video or audio files.')
+    if p.suffix.lower() not in MEDIA_EXTS:
+        raise SystemExit(refusal)
+    if shutil.which('ffprobe') is None:  # Gemini-only installs do not need ffprobe.
+        return
+    result = run_text(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', str(p)],
+                      timeout=30)
+    kinds = set(result.stdout.split()) if result.returncode == 0 else set()
+    if not kinds & {'video', 'audio'}:
+        raise SystemExit(refusal)
+
+
 def resolve_local(path: str) -> dict:
     p = Path(path).expanduser().resolve()
     if not p.is_file():
         raise SystemExit(f'File not found: {p}')
+    _require_media(p)
     return {'video_path': str(p), 'subtitle_path': None, 'info': {'title': p.name, 'url': str(p)}, 'downloaded': False}
 
 
