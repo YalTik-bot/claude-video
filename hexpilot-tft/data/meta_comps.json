@@ -1,181 +1,206 @@
 [
   {
-    "name": "Dark Illaoi Carry",
+    "name": "Synthwave Choreographers",
     "tier": "S",
-    "top4_rate": 59.2,
+    "top4_rate": 61.5,
+    "avg_place": 3.2,
+    "playstyle": "Fast 8",
+    "units": ["Lucian", "Galio", "KSante", "Swain", "Ahri", "Garen", "Leona", "Mel"],
+    "carry": "Ahri",
+    "items": {
+      "Ahri":  ["Jeweled Gauntlet", "Spear of Shojin", "Nashor's Tooth"],
+      "Garen": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
+    },
+    "positioning": {
+      "Lucian": [0, 6], "Galio": [3, 2], "KSante": [3, 4], "Swain": [3, 0],
+      "Ahri": [0, 3], "Garen": [3, 3], "Leona": [3, 5], "Mel": [1, 4]
+    }
+  },
+  {
+    "name": "Composer Prodigies",
+    "tier": "S",
+    "top4_rate": 59.8,
+    "avg_place": 3.3,
+    "playstyle": "Slow Roll 7",
+    "units": ["Lux", "Malzahar", "Ekko", "Braum", "Alune", "DrMundo", "BaronNashor"],
+    "carry": "Malzahar",
+    "items": {
+      "Malzahar": ["Jeweled Gauntlet", "Rabadon's Deathcap", "Nashor's Tooth"],
+      "Ekko":     ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
+    },
+    "positioning": {
+      "Lux": [0, 0], "Malzahar": [0, 3], "Ekko": [3, 3], "Braum": [3, 2],
+      "Alune": [1, 4], "DrMundo": [3, 5], "BaronNashor": [3, 0]
+    }
+  },
+  {
+    "name": "Hyperpop Arcanists",
+    "tier": "S",
+    "top4_rate": 58.4,
     "avg_place": 3.4,
-    "units": ["Jarvan", "KogMaw", "Nasus", "Illaoi", "Mordekaiser", "Shyvana", "Swain", "Vladimir"],
-    "carry": "Illaoi",
+    "playstyle": "Slow Roll 5",
+    "units": ["Kobuko", "Ziggs", "Lulu", "Seraphine", "Tristana", "Swain", "Garen", "Teemo"],
+    "carry": "Ziggs",
     "items": {
-      "Illaoi":     ["Titan's Resolve", "Warmog's Armor", "Gargoyle Stoneplate"],
-      "Shyvana":    ["Hand of Justice", "Jeweled Gauntlet", "Giant Slayer"],
-      "Swain":      ["Hextech Gunblade", "Morellonomicon"]
+      "Ziggs":  ["Guinsoo's Rageblade", "Hextech Gunblade", "Rabadon's Deathcap"],
+      "Kobuko": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Jarvan": [3, 0], "KogMaw": [0, 6], "Nasus": [3, 1],
-      "Illaoi": [3, 3], "Mordekaiser": [3, 5], "Shyvana": [2, 3],
-      "Swain": [1, 3], "Vladimir": [3, 6]
+      "Kobuko": [3, 3], "Ziggs": [0, 3], "Lulu": [1, 2], "Seraphine": [0, 1],
+      "Tristana": [0, 5], "Swain": [3, 0], "Garen": [3, 5], "Teemo": [0, 6]
     }
   },
   {
-    "name": "Faerie Janna Reroll",
+    "name": "Jazz Hitmakers",
     "tier": "S",
-    "top4_rate": 57.8,
+    "top4_rate": 57.6,
     "avg_place": 3.5,
-    "units": ["Annie", "Nami", "Soraka", "Tristana", "Gwen", "Katarina", "Lillia", "Janna"],
-    "carry": "Janna",
+    "playstyle": "Fast 8",
+    "units": ["Annie", "Lucian", "Braum", "Galio", "Jinx", "Mel", "Shyvana", "Yuumi"],
+    "carry": "Jinx",
     "items": {
-      "Janna":  ["Spear of Shojin", "Jeweled Gauntlet", "Hextech Gunblade"],
-      "Lillia": ["Morellonomicon", "Giant Slayer"],
-      "Gwen":   ["Titan's Resolve", "Bloodthirster"]
+      "Jinx":    ["Guinsoo's Rageblade", "Infinity Edge", "Last Whisper"],
+      "Shyvana": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Annie": [3, 0], "Nami": [0, 0], "Soraka": [0, 1], "Tristana": [0, 5],
-      "Gwen": [3, 2], "Katarina": [2, 4], "Lillia": [1, 3], "Janna": [0, 3]
+      "Annie": [0, 0], "Lucian": [0, 6], "Braum": [3, 2], "Galio": [3, 4],
+      "Jinx": [0, 3], "Mel": [1, 4], "Shyvana": [3, 3], "Yuumi": [1, 1]
     }
   },
   {
-    "name": "Weaver Kaisa",
+    "name": "Pentakill Trickshots",
     "tier": "S",
-    "top4_rate": 56.1,
+    "top4_rate": 56.9,
+    "avg_place": 3.5,
+    "playstyle": "Slow Roll 7",
+    "units": ["Gnar", "Braum", "Draven", "Kaisa", "Viego", "Yone", "Yorick", "TwistedFate"],
+    "carry": "Draven",
+    "items": {
+      "Draven": ["Blue Buff", "Infinity Edge", "Last Whisper"],
+      "Braum":  ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
+    },
+    "positioning": {
+      "Gnar": [0, 0], "Braum": [3, 3], "Draven": [0, 3], "Kaisa": [0, 5],
+      "Viego": [2, 4], "Yone": [3, 5], "Yorick": [3, 1], "TwistedFate": [0, 6]
+    }
+  },
+  {
+    "name": "Rock Trickshots",
+    "tier": "S",
+    "top4_rate": 56.2,
     "avg_place": 3.6,
-    "units": ["Lissandra", "Veigar", "Cassiopeia", "Malzahar", "Karma", "Kaisa", "Shen", "Yasuo"],
-    "carry": "Kaisa",
+    "playstyle": "Fast 8",
+    "units": ["Olaf", "Varus", "Camille", "Swain", "Locke", "Vayne", "Yorick", "Pyke"],
+    "carry": "Vayne",
     "items": {
-      "Kaisa":  ["Guinsoo's Rageblade", "Giant Slayer", "Hand of Justice"],
-      "Karma":  ["Spear of Shojin", "Blue Buff"],
-      "Shen":   ["Warmog's Armor", "Gargoyle Stoneplate"]
+      "Vayne":  ["Guinsoo's Rageblade", "Kraken Slayer", "Last Whisper"],
+      "Yorick": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Lissandra": [0, 0], "Veigar": [0, 1], "Cassiopeia": [1, 2],
-      "Malzahar": [0, 6], "Karma": [1, 4], "Kaisa": [0, 3],
-      "Shen": [3, 3], "Yasuo": [2, 5]
+      "Olaf": [3, 0], "Varus": [0, 6], "Camille": [3, 1], "Swain": [3, 5],
+      "Locke": [2, 4], "Vayne": [0, 3], "Yorick": [3, 3], "Pyke": [2, 2]
     }
   },
   {
-    "name": "Frost Irelia",
-    "tier": "A",
-    "top4_rate": 54.3,
+    "name": "Axe Crescendo",
+    "tier": "S",
+    "top4_rate": 55.8,
+    "avg_place": 3.6,
+    "playstyle": "Slow Roll 5",
+    "units": ["Olaf", "Taric", "Annie", "Karthus", "Graves", "Yorick", "Zac", "Vi"],
+    "carry": "Olaf",
+    "items": {
+      "Olaf":  ["Guinsoo's Rageblade", "Infinity Edge", "Kraken Slayer"],
+      "Taric": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
+    },
+    "positioning": {
+      "Olaf": [2, 3], "Taric": [3, 3], "Annie": [0, 0], "Karthus": [0, 6],
+      "Graves": [0, 5], "Yorick": [3, 1], "Zac": [3, 5], "Vi": [3, 0]
+    }
+  },
+  {
+    "name": "Lifeguard on Duty",
+    "tier": "S",
+    "top4_rate": 55.3,
     "avg_place": 3.7,
-    "units": ["Kindred", "Lissandra", "Diana", "XinZhao", "Irelia", "Shen", "Olaf", "Garen"],
-    "carry": "Irelia",
+    "playstyle": "Slow Roll 6",
+    "units": ["Taric", "Zoe", "Ashe", "Renekton", "Swain", "Graves", "Zac", "Taliyah"],
+    "carry": "Renekton",
     "items": {
-      "Irelia": ["Guinsoo's Rageblade", "Titan's Resolve", "Hand of Justice"],
-      "XinZhao": ["Bloodthirster", "Gargoyle Stoneplate"],
-      "Diana": ["Warmog's Armor", "Bramble Vest"]
+      "Renekton": ["Deathblade", "Hand of Justice", "Infinity Edge"],
+      "Zac":      ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Kindred": [0, 1], "Lissandra": [0, 0], "Diana": [3, 2],
-      "XinZhao": [3, 4], "Irelia": [2, 3], "Shen": [3, 3],
-      "Olaf": [3, 0], "Garen": [3, 6]
+      "Taric": [3, 2], "Zoe": [0, 0], "Ashe": [0, 5], "Renekton": [2, 3],
+      "Swain": [3, 0], "Graves": [0, 6], "Zac": [3, 4], "Taliyah": [0, 3]
     }
   },
   {
-    "name": "Eldritch Briar",
+    "name": "Punch Line",
+    "tier": "S",
+    "top4_rate": 54.7,
+    "avg_place": 3.7,
+    "playstyle": "Slow Roll 5",
+    "units": ["Kayn", "Sett", "Ezreal", "KSante", "Alune", "Leona", "Yone", "Aphelios"],
+    "carry": "Sett",
+    "items": {
+      "Sett":  ["Hand of Justice", "Infinity Edge", "Nashor's Tooth"],
+      "Leona": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
+    },
+    "positioning": {
+      "Kayn": [2, 2], "Sett": [2, 4], "Ezreal": [0, 6], "KSante": [3, 3],
+      "Alune": [0, 0], "Leona": [3, 5], "Yone": [3, 1], "Aphelios": [0, 3]
+    }
+  },
+  {
+    "name": "Beach Pop Renegades",
     "tier": "A",
-    "top4_rate": 53.5,
+    "top4_rate": 53.4,
     "avg_place": 3.8,
-    "units": ["Ashe", "Elise", "Kassadin", "Thresh", "Malzahar", "Briar", "Warwick", "Zyra"],
-    "carry": "Briar",
+    "playstyle": "Fast 8",
+    "units": ["Taric", "Illaoi", "Renekton", "Graves", "Yuumi", "Zac", "Pyke", "Taliyah"],
+    "carry": "Graves",
     "items": {
-      "Briar":    ["Titan's Resolve", "Quicksilver", "Hand of Justice"],
-      "Thresh":   ["Warmog's Armor", "Gargoyle Stoneplate"],
-      "Malzahar": ["Morellonomicon", "Blue Buff"]
+      "Graves": ["Bloodthirster", "Sterak's Gage", "Titan's Resolve"],
+      "Zac":    ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Ashe": [0, 6], "Elise": [3, 0], "Kassadin": [3, 1],
-      "Thresh": [3, 3], "Malzahar": [0, 0], "Briar": [2, 4],
-      "Warwick": [3, 5], "Zyra": [0, 2]
+      "Taric": [3, 2], "Illaoi": [3, 0], "Renekton": [3, 4], "Graves": [0, 5],
+      "Yuumi": [1, 1], "Zac": [3, 3], "Pyke": [2, 5], "Taliyah": [0, 3]
     }
   },
   {
-    "name": "Blaster Jinx",
+    "name": "Classical Encore",
     "tier": "A",
     "top4_rate": 52.8,
     "avg_place": 3.9,
-    "units": ["Ziggs", "Tristana", "KogMaw", "Ezreal", "Jinx", "MissFortune", "Leona", "Galio"],
-    "carry": "Jinx",
+    "playstyle": "Fast 8",
+    "units": ["Lucian", "Nasus", "Galio", "KSante", "Jhin", "Mel", "Thresh", "Vladimir"],
+    "carry": "Jhin",
     "items": {
-      "Jinx":        ["Giant Slayer", "Last Whisper", "Guinsoo's Rageblade"],
-      "MissFortune": ["Jeweled Gauntlet", "Hextech Gunblade"],
-      "Galio":       ["Warmog's Armor", "Bramble Vest"]
+      "Jhin":   ["Deathblade", "Infinity Edge", "Last Whisper"],
+      "Thresh": ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Ziggs": [0, 0], "Tristana": [0, 6], "KogMaw": [0, 5],
-      "Ezreal": [1, 4], "Jinx": [0, 3], "MissFortune": [1, 2],
-      "Leona": [3, 2], "Galio": [3, 4]
+      "Lucian": [0, 6], "Nasus": [3, 0], "Galio": [3, 2], "KSante": [3, 4],
+      "Jhin": [0, 3], "Mel": [1, 4], "Thresh": [3, 3], "Vladimir": [0, 0]
     }
   },
   {
-    "name": "Witchcraft Fiora",
+    "name": "KDA Trickshots",
     "tier": "A",
     "top4_rate": 52.1,
     "avg_place": 3.9,
-    "units": ["Poppy", "Ziggs", "Zyra", "Neeko", "MissFortune", "Fiora", "Morgana", "Camille"],
-    "carry": "Fiora",
+    "playstyle": "Slow Roll 7",
+    "units": ["Lillia", "Gragas", "Samira", "Braum", "Kaisa", "Neeko", "AkaliKDA", "Ahri"],
+    "carry": "Kaisa",
     "items": {
-      "Fiora":   ["Guinsoo's Rageblade", "Bloodthirster", "Titan's Resolve"],
-      "Morgana": ["Morellonomicon", "Spear of Shojin"],
-      "Neeko":   ["Warmog's Armor", "Gargoyle Stoneplate"]
+      "Kaisa":  ["Guinsoo's Rageblade", "Giant Slayer", "Hand of Justice"],
+      "Braum":  ["Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor"]
     },
     "positioning": {
-      "Poppy": [3, 0], "Ziggs": [0, 0], "Zyra": [0, 6],
-      "Neeko": [3, 2], "MissFortune": [1, 3], "Fiora": [2, 4],
-      "Morgana": [0, 3], "Camille": [3, 5]
-    }
-  },
-  {
-    "name": "Scholar Ryze",
-    "tier": "A",
-    "top4_rate": 51.5,
-    "avg_place": 4.0,
-    "units": ["Veigar", "Sona", "Lux", "Karma", "Ahri", "Victor", "Lillia", "Ryze"],
-    "carry": "Ryze",
-    "items": {
-      "Ryze":   ["Jeweled Gauntlet", "Hextech Gunblade", "Blue Buff"],
-      "Victor": ["Spear of Shojin", "Giant Slayer"],
-      "Ahri":   ["Morellonomicon"]
-    },
-    "positioning": {
-      "Veigar": [0, 0], "Sona": [0, 1], "Lux": [1, 2],
-      "Karma": [0, 6], "Ahri": [1, 4], "Victor": [0, 3],
-      "Lillia": [2, 3], "Ryze": [0, 4]
-    }
-  },
-  {
-    "name": "Arcana Hecarim",
-    "tier": "B",
-    "top4_rate": 50.8,
-    "avg_place": 4.1,
-    "units": ["Riven", "Hecarim", "Lux", "Ahri", "Leona", "Galio", "Ryze", "Shen"],
-    "carry": "Ahri",
-    "items": {
-      "Ahri":    ["Jeweled Gauntlet", "Hextech Gunblade", "Spear of Shojin"],
-      "Hecarim": ["Warmog's Armor", "Bramble Vest"],
-      "Shen":    ["Gargoyle Stoneplate"]
-    },
-    "positioning": {
-      "Riven": [3, 1], "Hecarim": [3, 3], "Lux": [1, 2],
-      "Ahri": [0, 3], "Leona": [3, 5], "Galio": [3, 0],
-      "Ryze": [0, 0], "Shen": [3, 4]
-    }
-  },
-  {
-    "name": "Shapeshifter Swain",
-    "tier": "B",
-    "top4_rate": 50.1,
-    "avg_place": 4.2,
-    "units": ["Elise", "Renekton", "Vladimir", "Neeko", "Briar", "Shyvana", "Swain", "Nasus"],
-    "carry": "Swain",
-    "items": {
-      "Swain":   ["Hextech Gunblade", "Morellonomicon", "Jeweled Gauntlet"],
-      "Shyvana": ["Titan's Resolve", "Warmog's Armor"],
-      "Briar":   ["Quicksilver", "Hand of Justice"]
-    },
-    "positioning": {
-      "Elise": [3, 0], "Renekton": [3, 1], "Vladimir": [3, 6],
-      "Neeko": [3, 3], "Briar": [2, 4], "Shyvana": [2, 2],
-      "Swain": [1, 3], "Nasus": [3, 5]
+      "Lillia": [3, 0], "Gragas": [3, 1], "Samira": [2, 4], "Braum": [3, 3],
+      "Kaisa": [0, 3], "Neeko": [0, 0], "AkaliKDA": [2, 5], "Ahri": [0, 4]
     }
   }
 ]

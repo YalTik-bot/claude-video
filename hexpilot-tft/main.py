@@ -48,7 +48,7 @@ def _add_demo_data(app: HexPilotOverlay):
     """Pre-populate board with example units so the UI shows content."""
     app.board.level = 6
     app.board.gold = 32
-    for name in ["Lissandra", "Veigar", "Cassiopeia", "Karma", "Shen"]:
+    for name in ["Ziggs", "Lulu", "Kobuko", "Seraphine", "Tristana"]:
         app.board.add_unit(name)
 
     for name in ["Player 2", "Player 3", "Player 4", "Player 5",
