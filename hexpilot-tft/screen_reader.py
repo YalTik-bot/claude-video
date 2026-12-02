@@ -18,6 +18,7 @@ except ImportError:
 
 try:
     import pytesseract
+    pytesseract.pytesseract.tesseract_cmd = r"D:\test\tesseract.exe"
 except ImportError:
     pytesseract = None
 
