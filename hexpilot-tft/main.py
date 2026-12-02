@@ -57,6 +57,10 @@ def _add_demo_data(app: HexPilotOverlay):
     app.tracker.record_fight("Player 3", won=True)
     app.tracker.advance_round()
 
+    best = app.comp_db.all_comps()
+    if best:
+        app._apply_comp(best[0])
+
 
 if __name__ == "__main__":
     main()
