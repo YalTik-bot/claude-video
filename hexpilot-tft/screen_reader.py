@@ -64,23 +64,26 @@ def _preprocess_for_ocr(img: np.ndarray) -> np.ndarray:
 def ocr_text(img: np.ndarray) -> str:
     if pytesseract is None:
         return ""
-    processed = _preprocess_for_ocr(img)
-    pil_img = Image.fromarray(processed)
-    custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
-    text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
-    return text
+    try:
+        processed = _preprocess_for_ocr(img)
+        pil_img = Image.fromarray(processed)
+        custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
+        text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
+        return text
+    except Exception:
+        return ""
 
 
 def ocr_number(img: np.ndarray) -> int | None:
     if pytesseract is None:
         return None
-    processed = _preprocess_for_ocr(img)
-    pil_img = Image.fromarray(processed)
-    custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=0123456789"
-    text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
     try:
+        processed = _preprocess_for_ocr(img)
+        pil_img = Image.fromarray(processed)
+        custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=0123456789"
+        text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
         return int(text)
-    except ValueError:
+    except Exception:
         return None
 
 

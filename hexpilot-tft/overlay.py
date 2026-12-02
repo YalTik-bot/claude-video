@@ -395,7 +395,10 @@ class HexPilotOverlay:
         self.rec_text.configure(text="\n".join(lines))
 
     def _refresh_shop_tiers(self):
-        shop = self.shop_reader.read_shop()
+        try:
+            shop = self.shop_reader.read_shop()
+        except Exception:
+            shop = [None] * 5
         tiers = tier_for_shop(shop, self.board.unit_names(), self.comp_db)
         for i, (name_l, tier_l) in enumerate(self.tier_labels):
             champ = shop[i] if i < len(shop) else None
