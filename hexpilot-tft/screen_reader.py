@@ -1,0 +1,138 @@
+"""
+Screen capture and OCR for reading TFT game state.
+Uses mss for fast screenshots, pytesseract for text recognition,
+and rapidfuzz for fuzzy-matching OCR output to known champion names.
+"""
+
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+try:
+    import mss
+except ImportError:
+    mss = None
+
+try:
+    import pytesseract
+except ImportError:
+    pytesseract = None
+
+from rapidfuzz import process as fuzz_process
+
+import config
+
+_DATA = Path(__file__).parent / "data"
+_sct = None
+
+
+def _get_sct():
+    global _sct
+    if _sct is None and mss is not None:
+        _sct = mss.mss()
+    return _sct
+
+
+def grab_region(x: int, y: int, w: int, h: int) -> np.ndarray | None:
+    sct = _get_sct()
+    if sct is None:
+        return None
+    monitor = {"left": x, "top": y, "width": w, "height": h}
+    img = np.array(sct.grab(monitor))
+    return cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
+
+
+def grab_full_screen() -> np.ndarray | None:
+    sct = _get_sct()
+    if sct is None:
+        return None
+    mon = sct.monitors[config.SCREENSHOT_MONITOR]
+    img = np.array(sct.grab(mon))
+    return cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
+
+
+def _preprocess_for_ocr(img: np.ndarray) -> np.ndarray:
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    scaled = cv2.resize(gray, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
+    _, thresh = cv2.threshold(scaled, 180, 255, cv2.THRESH_BINARY)
+    return thresh
+
+
+def ocr_text(img: np.ndarray) -> str:
+    if pytesseract is None:
+        return ""
+    processed = _preprocess_for_ocr(img)
+    pil_img = Image.fromarray(processed)
+    custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
+    text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
+    return text
+
+
+def ocr_number(img: np.ndarray) -> int | None:
+    if pytesseract is None:
+        return None
+    processed = _preprocess_for_ocr(img)
+    pil_img = Image.fromarray(processed)
+    custom_config = r"--oem 3 --psm 7 -c tessedit_char_whitelist=0123456789"
+    text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+class ShopReader:
+    def __init__(self, champion_names: list[str]):
+        self.champion_names = champion_names
+        self._last_read = 0.0
+        self._cached: list[str | None] = [None] * 5
+
+    def read_shop(self, force: bool = False) -> list[str | None]:
+        now = time.time() * 1000
+        if not force and (now - self._last_read) < config.OCR_COOLDOWN_MS:
+            return self._cached
+
+        results: list[str | None] = []
+        for region in config.SHOP_NAME_REGIONS:
+            img = grab_region(*region)
+            if img is None:
+                results.append(None)
+                continue
+            raw = ocr_text(img)
+            if not raw:
+                results.append(None)
+                continue
+            match = fuzz_process.extractOne(
+                raw, self.champion_names, score_cutoff=55
+            )
+            results.append(match[0] if match else None)
+
+        self._cached = results
+        self._last_read = now
+        return results
+
+    def read_gold(self) -> int | None:
+        img = grab_region(*config.GOLD_REGION)
+        if img is None:
+            return None
+        return ocr_number(img)
+
+    def read_level(self) -> int | None:
+        img = grab_region(*config.LEVEL_REGION)
+        if img is None:
+            return None
+        return ocr_number(img)
+
+    def read_stage(self) -> str:
+        img = grab_region(*config.STAGE_REGION)
+        if img is None:
+            return "?"
+        if pytesseract is None:
+            return "?"
+        processed = _preprocess_for_ocr(img)
+        pil_img = Image.fromarray(processed)
+        cfg = r"--oem 3 --psm 7 -c tessedit_char_whitelist=0123456789-"
+        return pytesseract.image_to_string(pil_img, config=cfg).strip() or "?"

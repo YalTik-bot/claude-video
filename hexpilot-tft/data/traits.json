@@ -1,0 +1,21 @@
+{
+  "Arcana":       {"breakpoints": [2, 3, 4, 5], "type": "origin"},
+  "Bastion":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Blaster":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Bruiser":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Chrono":       {"breakpoints": [2, 4, 6],    "type": "origin"},
+  "Dark":         {"breakpoints": [2, 4, 6],    "type": "origin"},
+  "Duelist":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Eldritch":     {"breakpoints": [3, 5, 7],    "type": "origin"},
+  "Faerie":       {"breakpoints": [3, 5, 7],    "type": "origin"},
+  "Frost":        {"breakpoints": [2, 4, 6],    "type": "origin"},
+  "Guardian":     {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Multistriker": {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Preserver":    {"breakpoints": [2, 3, 4, 5], "type": "class"},
+  "Scholar":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Shapeshifter": {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Vanguard":     {"breakpoints": [2, 4],       "type": "class"},
+  "Warrior":      {"breakpoints": [2, 4, 6],    "type": "class"},
+  "Weaver":       {"breakpoints": [2, 4],       "type": "origin"},
+  "Witchcraft":   {"breakpoints": [2, 4, 6],    "type": "origin"}
+}
