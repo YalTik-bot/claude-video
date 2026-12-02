@@ -379,6 +379,10 @@ class HexPilotOverlay:
 
         lines: list[str] = []
 
+        econ = self._econ_advice()
+        if econ:
+            lines.append(econ)
+
         swap = self.board.best_swap_suggestion()
         if swap:
             old, new, delta = swap
@@ -389,10 +393,60 @@ class HexPilotOverlay:
             name, delta = add
             lines.append(f"Add {name}  (+{delta:.0f} strength)")
 
+        if self.applied_comp:
+            bought = self.autobuy.total_bought()
+            comp_units = self.applied_comp["units"]
+            missing = [u for u in comp_units if bought.get(u, 0) == 0]
+            if missing:
+                lines.append(f"Still need: {', '.join(missing[:5])}")
+
         if not lines:
             lines.append("Board is optimised — no improvements found.")
 
         self.rec_text.configure(text="\n".join(lines))
+
+    def _econ_advice(self) -> str:
+        stage = self.board.stage
+        gold = self.board.gold
+        level = self.board.level
+        playstyle = ""
+        if self.applied_comp:
+            playstyle = self.applied_comp.get("playstyle", "")
+
+        try:
+            stage_num = float(stage.replace("-", "."))
+        except (ValueError, AttributeError):
+            return ""
+
+        if "Slow Roll" in playstyle:
+            roll_level = 5
+            try:
+                roll_level = int(playstyle.split()[-1])
+            except (ValueError, IndexError):
+                pass
+            if level < roll_level:
+                return f"Level to {roll_level}, then slow roll above 50g"
+            if gold > 50:
+                return "Slow roll: spend gold above 50"
+            if gold < 50:
+                return f"Save to 50g first ({gold}g now)"
+
+        if "Fast 8" in playstyle:
+            if stage_num < 3.0:
+                return "Save gold — streak or lose-streak for econ"
+            if stage_num < 4.0 and level < 7:
+                return "Level to 7 at 3-2 or 3-5"
+            if stage_num >= 4.0 and level < 8:
+                return "Push level 8 NOW — roll for comp"
+            if level >= 8 and gold > 30:
+                return "Roll down for key units!"
+
+        if stage_num < 2.0:
+            return "Early game — save gold, build econ"
+        if stage_num < 3.0 and gold < 30:
+            return "Build to 50g for max interest"
+
+        return ""
 
     def _refresh_shop_tiers(self):
         try:
@@ -515,13 +569,19 @@ class HexPilotOverlay:
         if self.autobuy.enabled:
             self.autobuy_label.configure(text="AutoBuy: ON", fg=config.FG_GREEN)
             recent = self.autobuy.recent_buys(30)
+            bought = self.autobuy.total_bought()
+            parts = []
             if recent:
-                self.autobuy_log.configure(text=f"Recent: {', '.join(recent[-8:])}")
+                parts.append(f"Recent: {', '.join(recent[-6:])}")
             else:
-                self.autobuy_log.configure(text="Scanning shop...")
+                parts.append("Scanning shop...")
+            if bought:
+                total = sum(bought.values())
+                parts.append(f"Total bought: {total} units")
+            self.autobuy_log.configure(text="\n".join(parts))
         else:
             self.autobuy_label.configure(text="AutoBuy: OFF", fg=config.FG_RED)
-            self.autobuy_log.configure(text="")
+            self.autobuy_log.configure(text="Press F1 to activate")
 
     def _refresh_saved(self):
         for w in self.saved_list_frame.winfo_children():
@@ -571,7 +631,10 @@ class HexPilotOverlay:
 
     def _apply_comp(self, comp: dict):
         self.applied_comp = comp
-        self.autobuy.set_wanted(comp["units"])
+        carry = comp.get("carry", "")
+        tank_items = {k: v for k, v in comp.get("items", {}).items() if k != carry}
+        self.autobuy.set_wanted(comp["units"], carry=carry, tank_items=tank_items)
+        self.autobuy.reset_counts()
         self._refresh_applied()
         self._refresh_suggested_comps()
 
@@ -666,10 +729,15 @@ class HexPilotOverlay:
             level = self.shop_reader.read_level()
             if level is not None:
                 self.board.level = level
+            stage = self.shop_reader.read_stage()
+            if stage != "?":
+                self.board.stage = stage
             self._refresh_shop_tiers()
             self._refresh_recommendations()
+            self._refresh_strength()
         self._refresh_autobuy_status()
-        self.root.after(1000, self._periodic_update)
+        interval = 500 if self.bot_active else 1000
+        self.root.after(interval, self._periodic_update)
 
     def run(self):
         self.refresh_all()

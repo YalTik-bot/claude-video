@@ -74,8 +74,8 @@ BENCH_SLOTS = [(BENCH_START_X + i * BENCH_SLOT_W, BENCH_Y) for i in range(9)]
 # ---------------------------------------------------------------------------
 # Timing
 # ---------------------------------------------------------------------------
-AUTOBUY_INTERVAL_MS = 400       # how often auto-buy scans the shop
-OCR_COOLDOWN_MS = 300           # min time between OCR reads
+AUTOBUY_INTERVAL_MS = 200       # how often auto-buy scans the shop
+OCR_COOLDOWN_MS = 150           # min time between OCR reads
 SCREENSHOT_MONITOR = 1          # mss monitor index (1 = primary)
 
 # ---------------------------------------------------------------------------
