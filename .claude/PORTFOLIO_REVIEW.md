@@ -31,8 +31,8 @@ There is no separate subagent file for the orchestrator: it's whichever
 top-level session is running the review (interactively, or the weekly
 scheduled task). Its job, each run:
 
-1. For each of the 6 repos: attach it (`add_repo` + `register_repo_root` if not
-   already present in this session), on its default branch.
+1. Make sure all 6 repos are checked out (they already are in the session
+   this review is bound to) and `git fetch` each to see what's new.
 2. For each repo, dispatch all 5 specialists (via the `Agent` tool,
    `subagent_type` set to the agent's name) against that repo's current state.
    Run independent dispatches in parallel where possible.
@@ -43,9 +43,17 @@ scheduled task). Its job, each run:
 4. Write the full report to `reports/portfolio-review-<date>.md` in this
    repo (`claude-video`) on its `claude/happy-ritchie-j5resx` branch, commit,
    and push.
-5. End the session's final message with the portfolio-level summary and a
-   pointer to the report file, so it surfaces in the push notification.
+5. End with just the portfolio-level summary and a pointer to the report file.
 
-This file is documentation, not code the main agent has to read at runtime —
-the scheduled task's own prompt restates these steps so a fresh session can
-run them standalone.
+### Why it's bound to a persistent session, not a fresh one per run
+
+The scheduled task (`Portfolio Health Review`, weekly) is bound via
+`persistent_session_id` to the session that set this up, because that
+session already has all 6 repos cloned and push access to each one's
+`claude/happy-ritchie-j5resx` branch. A `create_new_session_on_fire` trigger
+spawns a bare session with none of that — no `add_repo`/`register_repo_root`
+tools and no push credentials even for its own environment's repo — so a
+first test run only reviewed `claude-video` and the report couldn't be
+pushed. Keep this review bound to a session that already holds repo access;
+don't switch it back to "fresh session per fire" without first giving that
+fresh session a way to reach all 6 repos.
